@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Search interface for Superfinanciera financial data" />
+    <title>Superfinanciera Search</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <div id="app">
+      <div class="search-container" id="searchContainer">
+        <h1 class="logo">Super<span>financiera</span></h1>
+        <p class="subtitle">Busca información financiera por nombre o código de entidad</p>
+        
+        <form id="searchForm" class="search-bar-wrapper">
+          <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input 
+            type="text" 
+            id="searchInput" 
+            class="search-input" 
+            placeholder="Ej. BANCO DE BOGOTA, 1, ECOPETROL..." 
+            autocomplete="off"
+          />
+          <button type="submit" class="search-button">Buscar</button>
+        </form>
+        
+        <div id="loadingIndicator" class="loading-indicator hidden">
+          <div class="spinner"></div>
+          <span>Buscando...</span>
+        </div>
+      </div>
+
+      <div id="resultsContainer" class="results-container hidden">
+        <div class="results-header">
+          <h2 id="resultsTitle">Resultados</h2>
+          <span id="resultsCount" class="results-count"></span>
+        </div>
+        <div id="resultsGrid" class="results-grid"></div>
+        <div id="pagination" class="pagination hidden">
+          <button id="prevBtn" class="pagination-btn" disabled>Anterior</button>
+          <span id="pageInfo" class="page-info">Página 1</span>
+          <button id="nextBtn" class="pagination-btn">Siguiente</button>
+        </div>
+      </div>
+      
+      <div id="errorContainer" class="error-container hidden">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+        <p id="errorMessage"></p>
+      </div>
+      
+      <!-- Detail Full Page View -->
+      <div id="detailContainer" class="detail-container hidden">
+        <div class="detail-header">
+          <button id="backBtn" class="back-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            Volver a resultados
+          </button>
+          <div class="entity-title-box">
+            <h2 id="detailTitle">Detalle de Entidad</h2>
+            <div id="detailSubtitle" class="detail-subtitle"></div>
+          </div>
+        </div>
+        <div id="detailBody" class="detail-body">
+          <!-- Content injected dynamically -->
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
